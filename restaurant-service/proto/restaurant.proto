@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package restaurant;
+
+option go_package = "./pb";
+
+service RestaurantService {
+  rpc GetRestaurant(GetRestaurantRequest)
+      returns (RestaurantResponse);
+
+  rpc GetMenu(GetMenuRequest)
+      returns (MenuResponse);
+}
+
+message GetRestaurantRequest {
+  int64 id = 1;
+}
+
+message RestaurantResponse {
+  int64 id = 1;
+  string name = 2;
+  string description = 3;
+  string address = 4;
+}
+
+message GetMenuRequest {
+  int64 restaurant_id = 1;
+}
+
+message MenuItem {
+  int64 id = 1;
+  int64 restaurant_id = 2;
+  string name = 3;
+  string description = 4;
+  double price = 5;
+}
+
+message MenuResponse {
+  repeated MenuItem items = 1;
+}
