@@ -1,0 +1,8 @@
+go 1.25.6
+
+use (
+	./api-gateway
+	./order-service
+	./payment-service
+	./user-service
+)
