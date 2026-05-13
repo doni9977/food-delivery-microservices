@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package payment;
+
+option go_package = "./pb";
+
+service PaymentService {
+  rpc PayOrder (PayRequest) returns (PayResponse);
+}
+
+message PayRequest {
+  string order_id = 1;
+  string card_number = 2;
+}
+
+message PayResponse {
+  string status = 1;
+}
