@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package order;
+
+option go_package = "./pb";
+
+service OrderService {
+  rpc CreateOrder (CreateOrderRequest) returns (OrderResponse);
+}
+
+message CreateOrderRequest {
+  string user_id = 1;
+  string restaurant_id = 2;
+}
+
+message OrderResponse {
+  string order_id = 1;
+  string status = 2;
+}
