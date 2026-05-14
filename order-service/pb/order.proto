@@ -6,6 +6,22 @@ option go_package = "./pb";
 
 service OrderService {
   rpc CreateOrder (CreateOrderRequest) returns (OrderResponse);
+  rpc GetOrder (GetOrderRequest) returns (OrderResponse);
+  rpc ListUserOrders (ListUserOrdersRequest) returns (OrderListResponse);
+  rpc ListRestaurantOrders (ListRestaurantOrdersRequest) returns (OrderListResponse);
+  rpc UpdateOrderStatus (UpdateOrderStatusRequest) returns (OrderResponse);
+  rpc CancelOrder (CancelOrderRequest) returns (OrderResponse);
+  rpc AddOrderItem (AddOrderItemRequest) returns (OrderResponse);
+  rpc RemoveOrderItem (RemoveOrderItemRequest) returns (OrderResponse);
+  rpc CalculateOrderTotal (CalculateOrderTotalRequest) returns (CalculateOrderTotalResponse);
+  rpc AssignCourier (AssignCourierRequest) returns (OrderResponse);
+}
+
+message OrderItem {
+  string item_id = 1;
+  string name = 2;
+  int32 quantity = 3;
+  double price = 4;
 }
 
 message CreateOrderRequest {
@@ -13,7 +29,60 @@ message CreateOrderRequest {
   string restaurant_id = 2;
 }
 
-message OrderResponse {
+message GetOrderRequest {
+  string order_id = 1;
+}
+
+message ListUserOrdersRequest {
+  string user_id = 1;
+}
+
+message ListRestaurantOrdersRequest {
+  string restaurant_id = 1;
+}
+
+message UpdateOrderStatusRequest {
   string order_id = 1;
   string status = 2;
+}
+
+message CancelOrderRequest {
+  string order_id = 1;
+}
+
+message AddOrderItemRequest {
+  string order_id = 1;
+  OrderItem item = 2;
+}
+
+message RemoveOrderItemRequest {
+  string order_id = 1;
+  string item_id = 2;
+}
+
+message CalculateOrderTotalRequest {
+  string order_id = 1;
+}
+
+message CalculateOrderTotalResponse {
+  double total = 1;
+}
+
+message AssignCourierRequest {
+  string order_id = 1;
+  string courier_id = 2;
+}
+
+message OrderResponse {
+  string order_id = 1;
+  string user_id = 2;
+  string restaurant_id = 3;
+  string status = 4;
+  repeated OrderItem items = 5;
+  double total = 6;
+  string courier_id = 7;
+}
+
+message OrderListResponse {
+  repeated OrderResponse orders = 1;
 }
