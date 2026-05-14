@@ -5,36 +5,94 @@ package restaurant;
 option go_package = "./pb";
 
 service RestaurantService {
-  rpc GetRestaurant(GetRestaurantRequest)
-      returns (RestaurantResponse);
-
-  rpc GetMenu(GetMenuRequest)
-      returns (MenuResponse);
+  rpc GetRestaurant(GetRestaurantRequest) returns (RestaurantResponse);
+  rpc GetMenu(GetMenuRequest) returns (MenuResponse);
+  
+  rpc CreateRestaurant(CreateRestaurantRequest) returns (RestaurantResponse);
+  rpc UpdateRestaurant(UpdateRestaurantRequest) returns (RestaurantResponse);
+  rpc DeleteRestaurant(DeleteRestaurantRequest) returns (DeleteResponse);
+  rpc ListRestaurants(ListRestaurantsRequest) returns (ListRestaurantsResponse);
+  rpc SearchRestaurants(SearchRequest) returns (ListRestaurantsResponse);
+  
+  rpc CreateMenuItem(CreateMenuItemRequest) returns (MenuItem);
+  rpc UpdateMenuItem(UpdateMenuItemRequest) returns (MenuItem);
+  rpc DeleteMenuItem(DeleteMenuItemRequest) returns (DeleteResponse);
+  
+  rpc AddRestaurantReview(AddReviewRequest) returns (ReviewResponse);
+  rpc ListRestaurantReviews(ListReviewsRequest) returns (ListReviewsResponse);
 }
 
-message GetRestaurantRequest {
-  int64 id = 1;
-}
-
-message RestaurantResponse {
+message Restaurant {
   int64 id = 1;
   string name = 2;
-  string description = 3;
-  string address = 4;
-}
-
-message GetMenuRequest {
-  int64 restaurant_id = 1;
+  string address = 3;
+  float rating = 4;
 }
 
 message MenuItem {
   int64 id = 1;
   int64 restaurant_id = 2;
   string name = 3;
-  string description = 4;
-  double price = 5;
+  double price = 4;
 }
 
-message MenuResponse {
-  repeated MenuItem items = 1;
+message Review {
+  int64 id = 1;
+  int64 restaurant_id = 2;
+  int64 user_id = 3;
+  int32 rating = 4;
+  string comment = 5;
 }
+
+message GetRestaurantRequest { int64 id = 1; }
+message RestaurantResponse { Restaurant restaurant = 1; }
+
+message GetMenuRequest { int64 restaurant_id = 1; }
+message MenuResponse { repeated MenuItem items = 1; }
+
+message CreateRestaurantRequest {
+  string name = 1;
+  string address = 2;
+}
+
+message UpdateRestaurantRequest {
+  int64 id = 1;
+  string name = 2;
+  string address = 3;
+}
+
+message DeleteRestaurantRequest { int64 id = 1; }
+message DeleteResponse { bool success = 1; }
+
+message ListRestaurantsRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+}
+message ListRestaurantsResponse { repeated Restaurant restaurants = 1; }
+
+message SearchRequest { string query = 1; }
+
+message CreateMenuItemRequest {
+  int64 restaurant_id = 1;
+  string name = 2;
+  double price = 3;
+}
+
+message UpdateMenuItemRequest {
+  int64 id = 1;
+  string name = 2;
+  double price = 3;
+}
+
+message DeleteMenuItemRequest { int64 id = 1; }
+
+message AddReviewRequest {
+  int64 restaurant_id = 1;
+  int64 user_id = 2;
+  int32 rating = 3;
+  string comment = 4;
+}
+message ReviewResponse { Review review = 1; }
+
+message ListReviewsRequest { int64 restaurant_id = 1; }
+message ListReviewsResponse { repeated Review reviews = 1; }

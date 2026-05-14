@@ -4,14 +4,14 @@ import (
 	"database/sql"
 	"log"
 	"net"
-
-	grpcDelivery "github.com/danialmarat/final_ap/restaurant-service/internal/delivery/grpc"
-	"github.com/danialmarat/final_ap/restaurant-service/internal/repository/postgres"
-	"github.com/danialmarat/final_ap/restaurant-service/internal/usecase"
-	pb "github.com/danialmarat/final_ap/restaurant-service/pb"
+	grpcDelivery "restaurant-service/internal/delivery/grpc"
+	"restaurant-service/internal/repository/postgres"
+	"restaurant-service/internal/usecase"
+	pb "restaurant-service/pb"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/reflection"
 )
 
 func main() {
@@ -31,7 +31,7 @@ func main() {
 
 	uc := usecase.NewRestaurantUseCase(repo)
 
-	handler := grpcDelivery.NewHandler(uc)
+	handler := grpcDelivery.NewRestaurantHandler(uc)
 
 	lis, err := net.Listen("tcp", ":50052")
 	if err != nil {
@@ -39,6 +39,7 @@ func main() {
 	}
 
 	grpcServer := grpc.NewServer()
+	reflection.Register(grpcServer)
 
 	pb.RegisterRestaurantServiceServer(
 		grpcServer,
