@@ -6,11 +6,16 @@ option go_package = "./pb";
 
 service PaymentService {
   rpc PayOrder (PayRequest) returns (PayResponse);
+  rpc GetPaymentStatus (GetPaymentStatusRequest) returns (PayResponse);
 }
 
 message PayRequest {
   string order_id = 1;
   string card_number = 2;
+}
+
+message GetPaymentStatusRequest {
+  string order_id = 1;
 }
 
 message PayResponse {
