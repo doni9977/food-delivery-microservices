@@ -2,23 +2,27 @@ package usecase
 
 import (
 	"context"
+	"errors"
+
+	emailPkg "github.com/danialmarat/final_ap/user-service/internal/email"
 
 	"github.com/danialmarat/final_ap/user-service/internal/domain"
 	"golang.org/x/crypto/bcrypt"
-
-	"errors"
 )
 
 type UserUseCase struct {
-	repo domain.UserRepository
+	repo   domain.UserRepository
+	sender emailPkg.Sender
 }
 
 func NewUserUseCase(
 	repo domain.UserRepository,
+	sender emailPkg.Sender,
 ) *UserUseCase {
 
 	return &UserUseCase{
-		repo: repo,
+		repo:   repo,
+		sender: sender,
 	}
 }
 
@@ -48,6 +52,12 @@ func (uc *UserUseCase) Register(
 	if err != nil {
 		return nil, err
 	}
+
+	_ = uc.sender.Send(
+		user.Email,
+		"Welcome to Food Platform",
+		"Your account has been successfully created!",
+	)
 
 	return user, nil
 }
@@ -106,6 +116,43 @@ func (uc *UserUseCase) UpdateProfile(
 	}
 
 	return user, nil
+}
+
+func (uc *UserUseCase) ChangePassword(
+	ctx context.Context,
+	userID int64,
+	oldPassword string,
+	newPassword string,
+) error {
+
+	user, err := uc.repo.GetByID(ctx, userID)
+	if err != nil {
+		return err
+	}
+
+	err = bcrypt.CompareHashAndPassword(
+		[]byte(user.PasswordHash),
+		[]byte(oldPassword),
+	)
+
+	if err != nil {
+		return errors.New("old password is incorrect")
+	}
+
+	hashedPassword, err := bcrypt.GenerateFromPassword(
+		[]byte(newPassword),
+		bcrypt.DefaultCost,
+	)
+
+	if err != nil {
+		return err
+	}
+
+	return uc.repo.ChangePassword(
+		ctx,
+		userID,
+		string(hashedPassword),
+	)
 }
 
 func (uc *UserUseCase) AddAddress(
@@ -179,41 +226,4 @@ func (uc *UserUseCase) SetDefaultAddress(
 ) error {
 
 	return uc.repo.SetDefaultAddress(ctx, id, userID)
-}
-
-func (uc *UserUseCase) ChangePassword(
-	ctx context.Context,
-	userID int64,
-	oldPassword string,
-	newPassword string,
-) error {
-
-	user, err := uc.repo.GetByID(ctx, userID)
-	if err != nil {
-		return err
-	}
-
-	err = bcrypt.CompareHashAndPassword(
-		[]byte(user.PasswordHash),
-		[]byte(oldPassword),
-	)
-
-	if err != nil {
-		return errors.New("old password is incorrect")
-	}
-
-	hashedPassword, err := bcrypt.GenerateFromPassword(
-		[]byte(newPassword),
-		bcrypt.DefaultCost,
-	)
-
-	if err != nil {
-		return err
-	}
-
-	return uc.repo.ChangePassword(
-		ctx,
-		userID,
-		string(hashedPassword),
-	)
 }
