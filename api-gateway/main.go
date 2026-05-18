@@ -12,6 +12,7 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
 
+	"api-gateway/routes"
 	orderPb "order-service/pb"
 	paymentPb "payment-service/pb"
 )
@@ -45,6 +46,8 @@ func main() {
 	}
 	defer paymentConn.Close()
 	paymentClient := paymentPb.NewPaymentServiceClient(paymentConn)
+
+	routes.RegisterPaymentRoutes(r, paymentClient)
 
 	r.POST("/api/orders", func(c *gin.Context) {
 		var reqBody struct {
@@ -201,39 +204,6 @@ func main() {
 			OrderId:   c.Param("id"),
 			CourierId: reqBody.CourierID,
 		})
-		if err != nil {
-			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-			return
-		}
-		protoToJSON(c, resp)
-	})
-
-	r.POST("/api/payments", func(c *gin.Context) {
-		var reqBody struct {
-			OrderID    string `json:"order_id"`
-			CardNumber string `json:"card_number"`
-		}
-		if err := c.ShouldBindJSON(&reqBody); err != nil {
-			c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
-			return
-		}
-		ctx, cancel := context.WithTimeout(context.Background(), time.Second)
-		defer cancel()
-		resp, err := paymentClient.PayOrder(ctx, &paymentPb.PayRequest{
-			OrderId:    reqBody.OrderID,
-			CardNumber: reqBody.CardNumber,
-		})
-		if err != nil {
-			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-			return
-		}
-		protoToJSON(c, resp)
-	})
-
-	r.GET("/api/payments/:order_id/status", func(c *gin.Context) {
-		ctx, cancel := context.WithTimeout(context.Background(), time.Second)
-		defer cancel()
-		resp, err := paymentClient.GetPaymentStatus(ctx, &paymentPb.GetPaymentStatusRequest{OrderId: c.Param("order_id")})
 		if err != nil {
 			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 			return
