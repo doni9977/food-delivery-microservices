@@ -1,0 +1,519 @@
+{
+  "info": {
+    "name": "Final AP API Gateway",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@example.com\",\n  \"password\": \"secret123\",\n  \"name\": \"Demo User\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/users/register", "host": ["{{baseUrl}}"], "path": ["api", "users", "register"] }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@example.com\",\n  \"password\": \"secret123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/users/login", "host": ["{{baseUrl}}"], "path": ["api", "users", "login"] }
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/users/1", "host": ["{{baseUrl}}"], "path": ["api", "users", "1"] }
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"new@example.com\",\n  \"name\": \"New Name\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/users/1", "host": ["{{baseUrl}}"], "path": ["api", "users", "1"] }
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"old_password\": \"secret123\",\n  \"new_password\": \"secret456\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/users/1/password", "host": ["{{baseUrl}}"], "path": ["api", "users", "1", "password"] }
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@example.com\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/users/password/reset", "host": ["{{baseUrl}}"], "path": ["api", "users", "password", "reset"] }
+          }
+        },
+        {
+          "name": "Confirm Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@example.com\",\n  \"new_password\": \"secret456\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/users/password/reset/confirm", "host": ["{{baseUrl}}"], "path": ["api", "users", "password", "reset", "confirm"] }
+          }
+        },
+        {
+          "name": "Verify Email",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/api/users/1/verify-email", "host": ["{{baseUrl}}"], "path": ["api", "users", "1", "verify-email"] }
+          }
+        },
+        {
+          "name": "Send Email Verification",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@example.com\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/users/email/verify", "host": ["{{baseUrl}}"], "path": ["api", "users", "email", "verify"] }
+          }
+        },
+        {
+          "name": "Add Address",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": \"123 Main St\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/users/1/addresses", "host": ["{{baseUrl}}"], "path": ["api", "users", "1", "addresses"] }
+          }
+        },
+        {
+          "name": "List Addresses",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/users/1/addresses", "host": ["{{baseUrl}}"], "path": ["api", "users", "1", "addresses"] }
+          }
+        },
+        {
+          "name": "Update Address",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": \"456 Oak Ave\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/users/addresses/1", "host": ["{{baseUrl}}"], "path": ["api", "users", "addresses", "1"] }
+          }
+        },
+        {
+          "name": "Delete Address",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/users/addresses/1", "host": ["{{baseUrl}}"], "path": ["api", "users", "addresses", "1"] }
+          }
+        },
+        {
+          "name": "Set Default Address",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/api/users/1/addresses/1/default", "host": ["{{baseUrl}}"], "path": ["api", "users", "1", "addresses", "1", "default"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Restaurants",
+      "item": [
+        {
+          "name": "List Restaurants",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/restaurants?limit=10&offset=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "restaurants"],
+              "query": [
+                { "key": "limit", "value": "10" },
+                { "key": "offset", "value": "0" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Restaurants",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/restaurants/search?query=sushi",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "restaurants", "search"],
+              "query": [{ "key": "query", "value": "sushi" }]
+            }
+          }
+        },
+        {
+          "name": "Get Restaurant",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/restaurants/1", "host": ["{{baseUrl}}"], "path": ["api", "restaurants", "1"] }
+          }
+        },
+        {
+          "name": "Create Restaurant",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sample Diner\",\n  \"address\": \"123 Main St\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/restaurants", "host": ["{{baseUrl}}"], "path": ["api", "restaurants"] }
+          }
+        },
+        {
+          "name": "Update Restaurant",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Diner\",\n  \"address\": \"987 Oak St\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/restaurants/1", "host": ["{{baseUrl}}"], "path": ["api", "restaurants", "1"] }
+          }
+        },
+        {
+          "name": "Delete Restaurant",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/restaurants/1", "host": ["{{baseUrl}}"], "path": ["api", "restaurants", "1"] }
+          }
+        },
+        {
+          "name": "Get Menu",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/restaurants/1/menu", "host": ["{{baseUrl}}"], "path": ["api", "restaurants", "1", "menu"] }
+          }
+        },
+        {
+          "name": "Create Menu Item",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Burger\",\n  \"price\": 9.99\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/restaurants/1/menu", "host": ["{{baseUrl}}"], "path": ["api", "restaurants", "1", "menu"] }
+          }
+        },
+        {
+          "name": "Update Menu Item",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Burger Deluxe\",\n  \"price\": 12.5\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/restaurants/menu/1", "host": ["{{baseUrl}}"], "path": ["api", "restaurants", "menu", "1"] }
+          }
+        },
+        {
+          "name": "Delete Menu Item",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/restaurants/menu/1", "host": ["{{baseUrl}}"], "path": ["api", "restaurants", "menu", "1"] }
+          }
+        },
+        {
+          "name": "Add Review",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"rating\": 5,\n  \"comment\": \"Great food!\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/restaurants/1/reviews", "host": ["{{baseUrl}}"], "path": ["api", "restaurants", "1", "reviews"] }
+          }
+        },
+        {
+          "name": "List Reviews",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/restaurants/1/reviews", "host": ["{{baseUrl}}"], "path": ["api", "restaurants", "1", "reviews"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"1\",\n  \"restaurant_id\": \"1\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/orders", "host": ["{{baseUrl}}"], "path": ["api", "orders"] }
+          }
+        },
+        {
+          "name": "Get Order",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/orders/order_1", "host": ["{{baseUrl}}"], "path": ["api", "orders", "order_1"] }
+          }
+        },
+        {
+          "name": "List User Orders",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/orders/user/1", "host": ["{{baseUrl}}"], "path": ["api", "orders", "user", "1"] }
+          }
+        },
+        {
+          "name": "List Restaurant Orders",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/orders/restaurant/1", "host": ["{{baseUrl}}"], "path": ["api", "orders", "restaurant", "1"] }
+          }
+        },
+        {
+          "name": "Update Order Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"READY\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/orders/order_1/status", "host": ["{{baseUrl}}"], "path": ["api", "orders", "order_1", "status"] }
+          }
+        },
+        {
+          "name": "Cancel Order",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/api/orders/order_1/cancel", "host": ["{{baseUrl}}"], "path": ["api", "orders", "order_1", "cancel"] }
+          }
+        },
+        {
+          "name": "Add Order Item",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"item_id\": \"item_1\",\n  \"name\": \"Pizza\",\n  \"quantity\": 2,\n  \"price\": 14.5\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/orders/order_1/items", "host": ["{{baseUrl}}"], "path": ["api", "orders", "order_1", "items"] }
+          }
+        },
+        {
+          "name": "Remove Order Item",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/orders/order_1/items/item_1", "host": ["{{baseUrl}}"], "path": ["api", "orders", "order_1", "items", "item_1"] }
+          }
+        },
+        {
+          "name": "Calculate Order Total",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/orders/order_1/total", "host": ["{{baseUrl}}"], "path": ["api", "orders", "order_1", "total"] }
+          }
+        },
+        {
+          "name": "Assign Courier",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courier_id\": \"courier_1\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/orders/order_1/courier", "host": ["{{baseUrl}}"], "path": ["api", "orders", "order_1", "courier"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "Create Payment Intent",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": \"order_1\",\n  \"user_id\": \"1\",\n  \"amount\": 49.99,\n  \"currency\": \"USD\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/payments/intents", "host": ["{{baseUrl}}"], "path": ["api", "payments", "intents"] }
+          }
+        },
+        {
+          "name": "Add Payment Method",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"1\",\n  \"card_number\": \"4111111111111111\",\n  \"exp_month\": 12,\n  \"exp_year\": 2030,\n  \"cvc\": \"123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/payments/methods", "host": ["{{baseUrl}}"], "path": ["api", "payments", "methods"] }
+          }
+        },
+        {
+          "name": "Confirm Payment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"intent_id\": \"intent_1\",\n  \"payment_method_id\": \"pm_1\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/payments/confirm", "host": ["{{baseUrl}}"], "path": ["api", "payments", "confirm"] }
+          }
+        },
+        {
+          "name": "Pay Order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": \"order_1\",\n  \"card_number\": \"4111111111111111\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/payments", "host": ["{{baseUrl}}"], "path": ["api", "payments"] }
+          }
+        },
+        {
+          "name": "Get Payment Status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/status?order_id=order_1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "payments", "status"],
+              "query": [{ "key": "order_id", "value": "order_1" }]
+            }
+          }
+        },
+        {
+          "name": "Get Payment By Order",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/by-order?order_id=order_1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "payments", "by-order"],
+              "query": [{ "key": "order_id", "value": "order_1" }]
+            }
+          }
+        },
+        {
+          "name": "Get Payment History",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/history?user_id=1&limit=10&offset=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "payments", "history"],
+              "query": [
+                { "key": "user_id", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "offset", "value": "0" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Payment Methods",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/methods?user_id=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "payments", "methods"],
+              "query": [{ "key": "user_id", "value": "1" }]
+            }
+          }
+        },
+        {
+          "name": "Delete Payment Method",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/payments/methods/pm_1", "host": ["{{baseUrl}}"], "path": ["api", "payments", "methods", "pm_1"] }
+          }
+        },
+        {
+          "name": "Cancel Payment",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/api/payments/pay_1/cancel", "host": ["{{baseUrl}}"], "path": ["api", "payments", "pay_1", "cancel"] }
+          }
+        },
+        {
+          "name": "Refund Payment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 5.0\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/payments/pay_1/refund", "host": ["{{baseUrl}}"], "path": ["api", "payments", "pay_1", "refund"] }
+          }
+        },
+        {
+          "name": "Capture Payment",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/api/payments/pay_1/capture", "host": ["{{baseUrl}}"], "path": ["api", "payments", "pay_1", "capture"] }
+          }
+        }
+      ]
+    }
+  ]
+}
