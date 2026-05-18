@@ -6,6 +6,17 @@ option go_package = "./pb";
 
 service PaymentService {
   rpc PayOrder (PayRequest) returns (PayResponse);
+  rpc GetPaymentStatus (GetPaymentStatusRequest) returns (PayResponse);
+  rpc CreatePaymentIntent (CreatePaymentIntentRequest) returns (PaymentIntentResponse);
+  rpc ConfirmPayment (ConfirmPaymentRequest) returns (PaymentResponse);
+  rpc CancelPayment (CancelPaymentRequest) returns (PaymentResponse);
+  rpc RefundPayment (RefundPaymentRequest) returns (PaymentResponse);
+  rpc GetPaymentHistory (GetPaymentHistoryRequest) returns (PaymentHistoryResponse);
+  rpc GetPaymentByOrder (GetPaymentByOrderRequest) returns (PaymentResponse);
+  rpc AddPaymentMethod (AddPaymentMethodRequest) returns (PaymentMethodResponse);
+  rpc DeletePaymentMethod (DeletePaymentMethodRequest) returns (DeletePaymentMethodResponse);
+  rpc ListPaymentMethods (ListPaymentMethodsRequest) returns (ListPaymentMethodsResponse);
+  rpc CapturePayment (CapturePaymentRequest) returns (PaymentResponse);
 }
 
 message PayRequest {
@@ -13,6 +24,94 @@ message PayRequest {
   string card_number = 2;
 }
 
+message CreatePaymentIntentRequest {
+  string order_id = 1;
+  string user_id = 2;
+  double amount = 3;
+  string currency = 4;
+}
+
+message PaymentIntentResponse {
+  string intent_id = 1;
+  string status = 2;
+}
+
+message ConfirmPaymentRequest {
+  string intent_id = 1;
+  string payment_method_id = 2;
+}
+
+message CancelPaymentRequest {
+  string payment_id = 1;
+}
+
+message RefundPaymentRequest {
+  string payment_id = 1;
+  double amount = 2;
+}
+
+message GetPaymentHistoryRequest {
+  string user_id = 1;
+  int32 limit = 2;
+  int32 offset = 3;
+}
+
+message PaymentHistoryResponse {
+  repeated PaymentResponse payments = 1;
+}
+
+message GetPaymentByOrderRequest {
+  string order_id = 1;
+}
+
+message AddPaymentMethodRequest {
+  string user_id = 1;
+  string card_number = 2;
+  int32 exp_month = 3;
+  int32 exp_year = 4;
+  string cvc = 5;
+}
+
+message PaymentMethodResponse {
+  string payment_method_id = 1;
+  string last4 = 2;
+  int32 exp_month = 3;
+  int32 exp_year = 4;
+}
+
+message DeletePaymentMethodRequest {
+  string payment_method_id = 1;
+}
+
+message DeletePaymentMethodResponse {
+  bool success = 1;
+}
+
+message ListPaymentMethodsRequest {
+  string user_id = 1;
+}
+
+message ListPaymentMethodsResponse {
+  repeated PaymentMethodResponse methods = 1;
+}
+
+message CapturePaymentRequest {
+  string payment_id = 1;
+}
+
+message GetPaymentStatusRequest {
+  string order_id = 1;
+}
+
 message PayResponse {
   string status = 1;
+}
+
+message PaymentResponse {
+  string payment_id = 1;
+  string order_id = 2;
+  string user_id = 3;
+  double amount = 4;
+  string currency = 5;
+  string status = 6;
 }

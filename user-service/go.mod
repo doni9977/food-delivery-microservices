@@ -4,6 +4,7 @@ go 1.25.6
 
 require (
 	github.com/jackc/pgx/v5 v5.9.2
+	github.com/joho/godotenv v1.5.1
 	golang.org/x/crypto v0.51.0
 	google.golang.org/grpc v1.81.0
 	google.golang.org/protobuf v1.36.11

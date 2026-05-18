@@ -4,6 +4,34 @@ rpc RefreshToken(RefreshTokenRequest) returns (TokenResponse);
 message UpdateAddressRequest {
   int64 user_id = 1;
   string address = 2;
+package user;
+
+option go_package = "./pb";
+
+service UserService {
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc ChangePassword(ChangePasswordRequest) returns (ChangePasswordResponse);
+  rpc ResetPassword(ResetPasswordRequest) returns (ResetPasswordResponse);
+  rpc ConfirmResetPassword(ConfirmResetPasswordRequest) returns (ConfirmResetPasswordResponse);
+
+  rpc VerifyEmail(VerifyEmailRequest) returns (VerifyEmailResponse);
+  rpc SendEmailVerification(SendEmailVerificationRequest) returns (SendEmailVerificationResponse);
+
+  rpc GetProfile(GetProfileRequest) returns (UserResponse);
+  rpc UpdateProfile(UpdateProfileRequest) returns (UserResponse);
+
+  rpc AddAddress(AddAddressRequest) returns (AddressResponse);
+  rpc ListAddresses(ListAddressesRequest) returns (ListAddressesResponse);
+  rpc DeleteAddress(DeleteAddressRequest) returns (DeleteAddressResponse);
+  rpc UpdateAddress(UpdateAddressRequest) returns (AddressResponse);
+  rpc SetDefaultAddress(SetDefaultAddressRequest) returns (AddressResponse);
+}
+
+message RegisterRequest {
+  string email = 1;
+  string password = 2;
+  string name = 3;
 }
 
 message RefreshTokenRequest {
@@ -19,4 +47,92 @@ message UserResponse {
   int64 id = 1;
   string email = 2;
   string address = 3;
+  string name = 3;
+}
+
+message AddAddressRequest {
+  string user_id = 1;
+  string address = 2;
+}
+
+message ListAddressesRequest {
+  string user_id = 1;
+}
+
+message AddressResponse {
+  string id = 1;
+  string user_id = 2;
+  string address = 3;
+  bool is_default = 4;
+}
+
+message ListAddressesResponse {
+  repeated AddressResponse addresses = 1;
+}
+
+message DeleteAddressRequest {
+  string id = 1;
+}
+
+message DeleteAddressResponse {
+  bool success = 1;
+}
+
+message UpdateAddressRequest {
+  string id = 1;
+  string address = 2;
+}
+
+message SetDefaultAddressRequest {
+  string id = 1;
+  string user_id = 2;
+}
+
+message UpdateProfileRequest {
+  string user_id = 1;
+  string email = 2;
+  string name = 3;
+}
+
+message ChangePasswordRequest {
+  string user_id = 1;
+  string old_password = 2;
+  string new_password = 3;
+}
+
+message ChangePasswordResponse {
+  bool success = 1;
+}
+
+message VerifyEmailRequest {
+  string user_id = 1;
+}
+
+message VerifyEmailResponse {
+  bool success = 1;
+}
+
+message SendEmailVerificationRequest {
+  string email = 1;
+}
+
+message SendEmailVerificationResponse {
+  bool success = 1;
+}
+
+message ResetPasswordRequest {
+  string email = 1;
+}
+
+message ResetPasswordResponse {
+  bool success = 1;
+}
+
+message ConfirmResetPasswordRequest {
+  string email = 1;
+  string new_password = 2;
+}
+
+message ConfirmResetPasswordResponse {
+  bool success = 1;
 }
