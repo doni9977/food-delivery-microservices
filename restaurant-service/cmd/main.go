@@ -33,7 +33,7 @@ func main() {
 
 	handler := grpcDelivery.NewRestaurantHandler(uc)
 
-	lis, err := net.Listen("tcp", ":50054")
+	lis, err := net.Listen("tcp", ":50052")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -46,7 +46,7 @@ func main() {
 		handler,
 	)
 
-	log.Println("Restaurant Service running on :50054")
+	log.Println("Restaurant Service running on :50052")
 
 	if err := grpcServer.Serve(lis); err != nil {
 		log.Fatal(err)
