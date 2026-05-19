@@ -15,9 +15,6 @@ import (
 	"api-gateway/routes"
 	orderPb "order-service/pb"
 	paymentPb "payment-service/pb"
-	restaurantPb "restaurant-service/pb"
-
-	userPb "github.com/danialmarat/final_ap/user-service/pb"
 )
 
 func protoToJSON(c *gin.Context, msg proto.Message) {
@@ -50,23 +47,7 @@ func main() {
 	defer paymentConn.Close()
 	paymentClient := paymentPb.NewPaymentServiceClient(paymentConn)
 
-	restaurantConn, err := grpc.NewClient("localhost:50054", grpc.WithTransportCredentials(insecure.NewCredentials()))
-	if err != nil {
-		log.Fatalf("%v", err)
-	}
-	defer restaurantConn.Close()
-	restaurantClient := restaurantPb.NewRestaurantServiceClient(restaurantConn)
-
-	userConn, err := grpc.NewClient("localhost:50051", grpc.WithTransportCredentials(insecure.NewCredentials()))
-	if err != nil {
-		log.Fatalf("%v", err)
-	}
-	defer userConn.Close()
-	userClient := userPb.NewUserServiceClient(userConn)
-
 	routes.RegisterPaymentRoutes(r, paymentClient)
-	routes.RegisterRestaurantRoutes(r, restaurantClient)
-	routes.RegisterUserRoutes(r, userClient)
 
 	r.POST("/api/orders", func(c *gin.Context) {
 		var reqBody struct {
