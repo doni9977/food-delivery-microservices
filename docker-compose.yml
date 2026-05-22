@@ -1,42 +1,165 @@
 version: '3.8'
 
+networks:
+  app-net:
+    driver: bridge
+
 services:
   postgres:
     image: postgres:15-alpine
+    networks:
+      - app-net
     environment:
       POSTGRES_USER: root
       POSTGRES_PASSWORD: secretpassword
       POSTGRES_DB: delivery
     ports:
       - "5437:5432"
+    volumes:
+      - ./migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root -d delivery"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   redis:
     image: redis:alpine
+    networks:
+      - app-net
     ports:
       - "6379:6379"
 
   nats:
     image: nats:alpine
+    networks:
+      - app-net
     ports:
       - "4222:4222"
       - "8222:8222"
+    healthcheck:
+      test: ["CMD-SHELL", "nats-server --help >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+    networks:
+      - app-net
+    ports:
+      - "8080:8080"
+      - "2112:2112"
+    environment:
+      USER_SERVICE_ADDR: user-service:50051
+      RESTAURANT_SERVICE_ADDR: restaurant-service:50052
+      PAYMENT_SERVICE_ADDR: payment-service:50053
+      ORDER_SERVICE_ADDR: order-service:50054
+    depends_on:
+      - postgres
+      - user-service
+      - restaurant-service
+      - order-service
+      - payment-service
+
+  user-service:
+    build:
+      context: .
+      dockerfile: user-service/Dockerfile
+    networks:
+      - app-net
+    environment:
+      DB_DSN: postgres://root:secretpassword@postgres:5432/delivery?sslmode=disable
+      NATS_URL: nats://nats:4222
+    expose:
+      - "50051"
+      - "2112"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  restaurant-service:
+    build:
+      context: .
+      dockerfile: restaurant-service/Dockerfile
+    networks:
+      - app-net
+    environment:
+      DB_DSN: postgres://root:secretpassword@postgres:5432/delivery?sslmode=disable
+      NATS_URL: nats://nats:4222
+    expose:
+      - "50052"
+      - "2112"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  order-service:
+    build:
+      context: .
+      dockerfile: order-service/Dockerfile
+    networks:
+      - app-net
+    environment:
+      DB_DSN: postgres://root:secretpassword@postgres:5432/delivery?sslmode=disable
+      NATS_URL: nats://nats:4222
+    expose:
+      - "50054"
+      - "2112"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  payment-service:
+    build:
+      context: .
+      dockerfile: payment-service/Dockerfile
+    networks:
+      - app-net
+    environment:
+      DB_DSN: postgres://root:secretpassword@postgres:5432/delivery?sslmode=disable
+      NATS_URL: nats://nats:4222
+    expose:
+      - "50053"
+      - "2112"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
 
   prometheus:
-    image: prom/prometheus
+    image: prom/prometheus:latest
+    networks:
+      - app-net
     ports:
       - "9090:9090"
     volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - api-gateway
+      - user-service
+      - restaurant-service
+      - order-service
+      - payment-service
 
   grafana:
-    image: grafana/grafana
+    image: grafana/grafana:latest
+    networks:
+      - app-net
     ports:
       - "3000:3000"
     environment:
       - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - prometheus
 
   jaeger:
     image: jaegertracing/all-in-one:latest
+    networks:
+      - app-net
     ports:
       - "16686:16686"
       - "4317:4317"

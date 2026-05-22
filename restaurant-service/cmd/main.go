@@ -4,22 +4,27 @@ import (
 	"database/sql"
 	"log"
 	"net"
+	"net/http"
+	"os"
 	grpcDelivery "restaurant-service/internal/delivery/grpc"
 	"restaurant-service/internal/repository/postgres"
 	"restaurant-service/internal/usecase"
 	pb "restaurant-service/pb"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 )
 
 func main() {
 
-	db, err := sql.Open(
-		"pgx",
-		"postgres://root:secretpassword@localhost:5437/delivery",
-	)
+	dsn := os.Getenv("DB_DSN")
+	if dsn == "" {
+		dsn = "postgres://root:secretpassword@localhost:5437/delivery?sslmode=disable"
+	}
+
+	db, err := sql.Open("pgx", dsn)
 
 	if err != nil {
 		log.Fatal(err)
@@ -45,6 +50,14 @@ func main() {
 		grpcServer,
 		handler,
 	)
+
+	go func() {
+		mux := http.NewServeMux()
+		mux.Handle("/metrics", promhttp.Handler())
+		if err := http.ListenAndServe(":2112", mux); err != nil {
+			log.Printf("metrics server error: %v", err)
+		}
+	}()
 
 	log.Println("Restaurant Service running on :50052")
 

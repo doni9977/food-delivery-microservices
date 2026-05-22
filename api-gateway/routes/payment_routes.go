@@ -2,6 +2,7 @@ package routes
 
 import (
 	"context"
+	"log"
 	"net/http"
 	"strconv"
 	"time"
@@ -47,6 +48,7 @@ func RegisterPaymentRoutes(r *gin.Engine, client paymentPb.PaymentServiceClient)
 			Currency: reqBody.Currency,
 		})
 		if err != nil {
+			log.Printf("GRPC Error in POST /api/payments/intents: %v", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 			return
 		}
@@ -75,6 +77,7 @@ func RegisterPaymentRoutes(r *gin.Engine, client paymentPb.PaymentServiceClient)
 			Cvc:        reqBody.CVC,
 		})
 		if err != nil {
+			log.Printf("GRPC Error in POST /api/payments/methods: %v", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 			return
 		}
@@ -97,6 +100,7 @@ func RegisterPaymentRoutes(r *gin.Engine, client paymentPb.PaymentServiceClient)
 			PaymentMethodId: reqBody.PaymentMethodID,
 		})
 		if err != nil {
+			log.Printf("GRPC Error in POST /api/payments/confirm: %v", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 			return
 		}
@@ -119,6 +123,7 @@ func RegisterPaymentRoutes(r *gin.Engine, client paymentPb.PaymentServiceClient)
 			CardNumber: reqBody.CardNumber,
 		})
 		if err != nil {
+			log.Printf("GRPC Error in POST /api/payments: %v", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 			return
 		}
@@ -135,6 +140,7 @@ func RegisterPaymentRoutes(r *gin.Engine, client paymentPb.PaymentServiceClient)
 		defer cancel()
 		resp, err := client.GetPaymentStatus(ctx, &paymentPb.GetPaymentStatusRequest{OrderId: orderID})
 		if err != nil {
+			log.Printf("GRPC Error in GET /api/payments/status: %v", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 			return
 		}
@@ -151,6 +157,7 @@ func RegisterPaymentRoutes(r *gin.Engine, client paymentPb.PaymentServiceClient)
 		defer cancel()
 		resp, err := client.GetPaymentByOrder(ctx, &paymentPb.GetPaymentByOrderRequest{OrderId: orderID})
 		if err != nil {
+			log.Printf("GRPC Error in GET /api/payments/by-order: %v", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 			return
 		}
@@ -179,6 +186,7 @@ func RegisterPaymentRoutes(r *gin.Engine, client paymentPb.PaymentServiceClient)
 			Offset: offset,
 		})
 		if err != nil {
+			log.Printf("GRPC Error in GET /api/payments/history: %v", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 			return
 		}
@@ -195,6 +203,7 @@ func RegisterPaymentRoutes(r *gin.Engine, client paymentPb.PaymentServiceClient)
 		defer cancel()
 		resp, err := client.ListPaymentMethods(ctx, &paymentPb.ListPaymentMethodsRequest{UserId: userID})
 		if err != nil {
+			log.Printf("GRPC Error in GET /api/payments/methods: %v", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 			return
 		}
@@ -207,6 +216,7 @@ func RegisterPaymentRoutes(r *gin.Engine, client paymentPb.PaymentServiceClient)
 		defer cancel()
 		resp, err := client.DeletePaymentMethod(ctx, &paymentPb.DeletePaymentMethodRequest{PaymentMethodId: paymentMethodID})
 		if err != nil {
+			log.Printf("GRPC Error in DELETE /api/payments/methods/:payment_method_id: %v", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 			return
 		}
@@ -219,6 +229,7 @@ func RegisterPaymentRoutes(r *gin.Engine, client paymentPb.PaymentServiceClient)
 		defer cancel()
 		resp, err := client.CancelPayment(ctx, &paymentPb.CancelPaymentRequest{PaymentId: paymentID})
 		if err != nil {
+			log.Printf("GRPC Error in POST /api/payments/:payment_id/cancel: %v", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 			return
 		}
@@ -241,6 +252,7 @@ func RegisterPaymentRoutes(r *gin.Engine, client paymentPb.PaymentServiceClient)
 			Amount:    reqBody.Amount,
 		})
 		if err != nil {
+			log.Printf("GRPC Error in POST /api/payments/:payment_id/refund: %v", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 			return
 		}
@@ -253,6 +265,7 @@ func RegisterPaymentRoutes(r *gin.Engine, client paymentPb.PaymentServiceClient)
 		defer cancel()
 		resp, err := client.CapturePayment(ctx, &paymentPb.CapturePaymentRequest{PaymentId: paymentID})
 		if err != nil {
+			log.Printf("GRPC Error in POST /api/payments/:payment_id/capture: %v", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 			return
 		}
