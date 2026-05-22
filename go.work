@@ -4,5 +4,6 @@ use (
 	./api-gateway
 	./order-service
 	./payment-service
+	./restaurant-service
 	./user-service
 )

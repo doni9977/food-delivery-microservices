@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"log"
 	"net"
+	"net/http"
 	"os"
 	"strconv"
 
@@ -13,9 +14,9 @@ import (
 	"github.com/danialmarat/final_ap/user-service/internal/usecase"
 	pb "github.com/danialmarat/final_ap/user-service/pb"
 
-	"github.com/joho/godotenv"
-
 	_ "github.com/jackc/pgx/v5/stdlib"
+	"github.com/joho/godotenv"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"google.golang.org/grpc"
 )
 
@@ -23,10 +24,12 @@ func main() {
 
 	godotenv.Load()
 
-	db, err := sql.Open(
-		"pgx",
-		"postgres://root:secretpassword@localhost:5437/delivery",
-	)
+	dsn := os.Getenv("DB_DSN")
+	if dsn == "" {
+		dsn = "postgres://root:secretpassword@localhost:5437/delivery?sslmode=disable"
+	}
+
+	db, err := sql.Open("pgx", dsn)
 
 	if err != nil {
 		log.Fatal(err)
@@ -65,6 +68,14 @@ func main() {
 	grpcServer := grpc.NewServer()
 
 	pb.RegisterUserServiceServer(grpcServer, handler)
+
+	go func() {
+		mux := http.NewServeMux()
+		mux.Handle("/metrics", promhttp.Handler())
+		if err := http.ListenAndServe(":2112", mux); err != nil {
+			log.Printf("metrics server error: %v", err)
+		}
+	}()
 
 	log.Println("gRPC server started on :50051")
 
